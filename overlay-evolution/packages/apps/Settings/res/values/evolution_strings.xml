@@ -16,6 +16,7 @@
     <!-- About device screen, build maintainer -->
     <string name="build_device_url">https://t.me/EvolutionXMido</string>
     <string name="build_maintainer_summary">Nalinish Ranjan (@HyperPower17)</string>
+    <string name="build_maintainer_donate_url">https://paypal.me/HyperPower17</string>
 
     <!-- Build status -->
     <string name="build_status_summary">Stable</string>
