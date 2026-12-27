@@ -51,6 +51,7 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     bootable/deprecated-ota \
+    hardware/google/pixel/power-libperfmgr \
     hardware/xiaomi
 
 # Permissions
@@ -302,14 +303,12 @@ PRODUCT_PACKAGES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service-qti
+    android.hardware.power-service.pixel-libperfmgr \
+    vendor.qti.hardware.perf@2.2.vendor
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml \
+    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
     $(LOCAL_PATH)/configs/perf/perf-profile0.conf:$(TARGET_COPY_OUT_VENDOR)/etc/perf/perf-profile0.conf
-
-$(call soong_config_set_bool,qtipower,interaction_boost,true)
-$(call soong_config_set,qtipower,tap_to_wake_node,/proc/sys/dev/xiaomi_msm8953_touchscreen/enable_dt2w)
 
 # Public libraries
 PRODUCT_COPY_FILES += \

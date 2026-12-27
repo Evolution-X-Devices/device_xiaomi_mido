@@ -99,6 +99,12 @@ vendor.vidc.disable.split.mode=1
 # Hardware key
 qemu.hw.mainkeys=1
 
+# Power HAL
+vendor.powerhal.disp.idle_support=false
+vendor.powerhal.interaction.min=100
+vendor.powerhal.interaction.max=350
+vendor.powerhal.interaction.offset=0
+
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 

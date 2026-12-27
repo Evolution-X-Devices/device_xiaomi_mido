@@ -43,6 +43,8 @@ on fs
     mkdir /mnt/vendor/persist/time 0770 system system
 
 on early-boot
+    setprop vendor.powerhal.init 1
+
     chown system system /mnt/vendor/persist/sensors
     chown system system /mnt/vendor/persist/sensors/sns.reg
     chown system system /mnt/vendor/persist/sensors/sensors_list.txt

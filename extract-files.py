@@ -39,6 +39,12 @@ lib_fixups: lib_fixups_user_type = {
 
 # Define the blob fixups
 blob_fixups: blob_fixups_user_type = {
+    # Perf - keep the native UCLAMP opcode and disable legacy boost aliases.
+    'vendor/etc/perf/commonresourceconfigs.xml': blob_fixup()
+        .regex_replace(r'/dev/stune/(top-app|foreground)/schedtune\.prefer_idle', r'/dev/cpuctl/\1/cpu.uclamp.latency_sensitive')
+        .regex_replace(r'Node="/dev/stune/top-app/schedtune\.boost"', r'Node="/dev/cpuctl/top-app/cpu.uclamp.min" Supported="no"'),
+    'vendor/etc/perf/targetresourceconfigs.xml': blob_fixup()
+        .regex_replace(r'Node="/dev/stune/schedtune\.prefer_idle" Supported="yes"', r'Supported="no"'),
     # Camera - Path fixups
     'vendor/bin/mm-qcamera-daemon': blob_fixup()
         .binary_regex_replace(b'/data/misc/camera/cam_socket', b'/data/vendor/qcam/cam_socket'),

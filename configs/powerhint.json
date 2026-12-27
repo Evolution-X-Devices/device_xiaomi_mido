@@ -1,0 +1,28 @@
+{
+    "Nodes": [
+        {
+            "Name": "TopAppMin",
+            "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
+            "Values": ["60", "35", "0"],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "GpuMinMHz",
+            "Path": "/sys/class/kgsl/kgsl-3d0/min_clock_mhz",
+            "Values": ["510", "320", "133"],
+            "ResetOnInit": true
+        },
+        {
+            "Name": "DoubleTapToWake",
+            "Path": "/proc/sys/dev/xiaomi_msm8953_touchscreen/enable_dt2w",
+            "Values": ["1", "0"]
+        }
+    ],
+    "Actions": [
+        {"PowerHint": "INTERACTION", "Node": "TopAppMin", "Duration": 100, "Value": "35"},
+        {"PowerHint": "INTERACTION", "Node": "GpuMinMHz", "Duration": 100, "Value": "320"},
+        {"PowerHint": "LAUNCH", "Node": "TopAppMin", "Duration": 350, "Value": "60"},
+        {"PowerHint": "LAUNCH", "Node": "GpuMinMHz", "Duration": 200, "Value": "510"},
+        {"PowerHint": "DOUBLE_TAP_TO_WAKE", "Node": "DoubleTapToWake", "Duration": 0, "Value": "1"}
+    ]
+}
