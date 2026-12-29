@@ -47,6 +47,7 @@ public final class AppOptimizationUtils {
     public static final int STATUS_LEFT_AS_IS = 4;
 
     private static final String PREF_FULL_PACKAGES = "app_opt_full_packages";
+    private static final String PREF_LAST_BUILD = "app_opt_last_build";
     private static final String PREF_LAST_RUN = "app_opt_last_run";
     // Persisted by the switch in app_optimization_settings.xml
     public static final String PREF_COMPILE_GMS = "app_opt_compile_gms";
@@ -92,7 +93,11 @@ public final class AppOptimizationUtils {
     }
 
     public static long getLastRun(Context context) {
-        return PreferenceManager.getDefaultSharedPreferences(context).getLong(PREF_LAST_RUN, 0);
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        if (!Build.FINGERPRINT.equals(prefs.getString(PREF_LAST_BUILD, null))) {
+            return 0;
+        }
+        return prefs.getLong(PREF_LAST_RUN, 0);
     }
 
     public static boolean shouldCompileGms(Context context) {
@@ -216,6 +221,7 @@ public final class AppOptimizationUtils {
                 });
             }
             PreferenceManager.getDefaultSharedPreferences(appContext).edit()
+                    .putString(PREF_LAST_BUILD, Build.FINGERPRINT)
                     .putLong(PREF_LAST_RUN, System.currentTimeMillis()).apply();
             sOptimizingAll = false;
             notifyFinished();

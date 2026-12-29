@@ -114,6 +114,7 @@
     <string name="app_opt_state_checking">Checking apps\u2026</string>
     <string name="app_opt_state_running">Optimizing apps\u2026 %1$d of %2$d</string>
     <string name="app_opt_state_complete">Optimization complete \u00b7 %1$s</string>
+    <string name="app_opt_state_partial">%1$d of %2$d apps confirmed optimized · %3$d unknown</string>
     <string name="app_opt_state_idle">%1$d of %2$d apps optimized</string>
     <string name="app_opt_button_start">Start optimization</string>
     <string name="app_opt_button_running">Optimizing\u2026</string>

@@ -52,6 +52,7 @@ public class AppOptimizationSettings extends SettingsBasePreferenceFragment impl
     private PreferenceCategory mSystemApps;
     private int mOptimizedPercent = -1;
     private int mOptimized;
+    private int mUnknown;
     private int mTotal;
 
     @Override
@@ -127,6 +128,7 @@ public class AppOptimizationSettings extends SettingsBasePreferenceFragment impl
             final PackageManager pm = context.getPackageManager();
             final Map<String, Integer> statuses = new HashMap<>();
             int optimized = 0;
+            int unknown = 0;
             int total = 0;
             for (ApplicationInfo info : AppOptimizationUtils.getOptimizableApps(pm)) {
                 int status = AppOptimizationUtils.getStatus(info);
@@ -137,16 +139,19 @@ public class AppOptimizationSettings extends SettingsBasePreferenceFragment impl
                     status = AppOptimizationUtils.STATUS_LEFT_AS_IS;
                 }
                 statuses.put(info.packageName, status);
-                if (status == AppOptimizationUtils.STATUS_UNKNOWN
-                        || status == AppOptimizationUtils.STATUS_LEFT_AS_IS) {
+                if (status == AppOptimizationUtils.STATUS_LEFT_AS_IS) {
                     continue;
                 }
                 total++;
-                if (status != AppOptimizationUtils.STATUS_NOT_OPTIMIZED) {
+                if (status == AppOptimizationUtils.STATUS_UNKNOWN) {
+                    unknown++;
+                } else if (status == AppOptimizationUtils.STATUS_OPTIMIZED
+                        || status == AppOptimizationUtils.STATUS_PRECOMPILED) {
                     optimized++;
                 }
             }
 
+            final int finalUnknown = unknown;
             final int finalOptimized = optimized;
             final int finalTotal = total;
             mHandler.post(() -> {
@@ -155,7 +160,9 @@ public class AppOptimizationSettings extends SettingsBasePreferenceFragment impl
                 }
                 mOptimized = finalOptimized;
                 mTotal = finalTotal;
-                mOptimizedPercent = finalTotal == 0 ? -1 : finalOptimized * 100 / finalTotal;
+                mUnknown = finalUnknown;
+                mOptimizedPercent = finalTotal == finalUnknown
+                        ? -1 : finalOptimized * 100 / finalTotal;
                 for (PreferenceCategory category : new PreferenceCategory[] {
                         mUserApps, mSystemApps }) {
                     for (int i = 0; i < category.getPreferenceCount(); i++) {
@@ -192,6 +199,8 @@ public class AppOptimizationSettings extends SettingsBasePreferenceFragment impl
         CharSequence state;
         if (mTotal == 0) {
             state = getString(R.string.app_opt_state_checking);
+        } else if (mUnknown > 0) {
+            state = getString(R.string.app_opt_state_partial, mOptimized, mTotal, mUnknown);
         } else if (lastRun != 0 && mOptimized == mTotal) {
             state = getString(R.string.app_opt_state_complete,
                     DateUtils.getRelativeTimeSpanString(lastRun, System.currentTimeMillis(),
