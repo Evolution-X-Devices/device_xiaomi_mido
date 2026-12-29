@@ -26,3 +26,5 @@ set_prop(vendor_init, vendor_fp_prop)
 
 get_prop(vendor_init, vendor_dataqdp_prop)
 set_prop(vendor_init, vendor_dataqdp_prop)
+
+set_prop(vendor_init, vendor_mido_powerhal_prop)
