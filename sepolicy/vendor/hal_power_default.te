@@ -5,6 +5,8 @@ allow hal_power_default sysctl_mi8953_ts:dir search;
 allow hal_power_default sysctl_mi8953_ts:dir r_dir_perms;
 allow hal_power_default sysctl_mi8953_ts:file rw_file_perms;
 
+hal_client_domain(hal_power_default, hal_thermal)
+
 allow hal_power_default vendor_hal_vnddisplayconfig_service:service_manager find;
 
 # libperfmgr reads its startup state and writes CPU and GPU floors.
