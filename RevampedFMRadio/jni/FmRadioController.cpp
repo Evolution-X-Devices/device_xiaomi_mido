@@ -246,6 +246,16 @@ FmRadioController :: FmRadioController
     FmIoct = new FmIoctlsInterface();
 }
 
+void FmRadioController::stop_event_listener()
+{
+    if (event_listener_thread == 0)
+        return;
+
+    event_listener_canceled = true;
+    pthread_join(event_listener_thread, NULL);
+    event_listener_thread = 0;
+}
+
 /* Turn off FM */
 FmRadioController :: ~FmRadioController
 (
@@ -260,10 +270,7 @@ FmRadioController :: ~FmRadioController
     if (FmIoctlsInterface::is_hal_mode) {
         s_controller = nullptr;
     } else {
-        if(event_listener_thread != 0) {
-            event_listener_canceled = true;
-            pthread_join(event_listener_thread, NULL);
-        }
+        stop_event_listener();
     }
 }
 
@@ -506,6 +513,7 @@ int FmRadioController ::Pwr_Up(int freq)
             }
         }
         if (event_listener_thread == 0) {
+            event_listener_canceled = false;
             ret = pthread_create(&event_listener_thread, NULL,
                                               handle_events, this);
             if (ret == 0) {
@@ -567,6 +575,7 @@ int FmRadioController ::Pwr_Up(int freq)
                     goto close_fd;
                 }
             } else {
+                event_listener_thread = 0;
                 ALOGE("FM event listener thread failed: %d\n", ret);
                 set_fm_state(FM_OFF);
                 return FM_FAILURE;
@@ -588,8 +597,7 @@ close_fd:
     if (FmIoctlsInterface::is_hal_mode) {
         s_controller = nullptr;
     } else {
-        event_listener_canceled = true;
-        pthread_join(event_listener_thread, NULL);
+        stop_event_listener();
         if (strcmp(value, "rome") != 0) {
             ret = FmIoctlsInterface::close_fm_patch_dl();
             if (ret != FM_SUCCESS) {
@@ -630,11 +638,7 @@ int FmRadioController ::Pwr_Down()
         FmIoctlsInterface::set_control(fd_driver,
                         V4L2_CID_PRV_STATE, FM_DEV_NONE);
     }
-    if(event_listener_thread != 0) {
-        ALOGD("%s, event_listener_thread cancelled\n", __func__);
-        event_listener_canceled = true;
-        pthread_join(event_listener_thread, NULL);
-    }
+    stop_event_listener();
     if (strcmp(value, "rome") != 0) {
         ret = FmIoctlsInterface::close_fm_patch_dl();
         if (ret != FM_SUCCESS) {

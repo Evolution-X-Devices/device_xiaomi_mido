@@ -30,6 +30,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #ifndef __FM_RADIO_CTRL_H__
 #define __FM_RADIO_CTRL_H__
 
+#include <atomic>
 #include <pthread.h>
 #include <ctime>
 
@@ -43,7 +44,7 @@ class FmRadioController
         bool is_ps_event_received = false;
         bool is_rt_event_received = false;
         bool is_af_jump_received = false;
-        bool event_listener_canceled;
+        std::atomic<bool> event_listener_canceled;
         pthread_mutex_t mutex_fm_state;
         pthread_mutex_t mutex_turn_on_cond;
         pthread_mutex_t mutex_seek_compl_cond;
@@ -57,6 +58,7 @@ class FmRadioController
         long int prev_freq;
         int fd_driver;
         pthread_t event_listener_thread;
+        void stop_event_listener();
         int SetRdsGrpMask(int mask);
         int SetRdsGrpProcessing(int grps);
         void handle_enabled_event(void);
