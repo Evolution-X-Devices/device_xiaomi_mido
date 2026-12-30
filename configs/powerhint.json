@@ -24,5 +24,31 @@
         {"PowerHint": "LAUNCH", "Node": "TopAppMin", "Duration": 250, "Value": "80"},
         {"PowerHint": "LAUNCH", "Node": "GpuMinMHz", "Duration": 150, "Value": "725"},
         {"PowerHint": "DOUBLE_TAP_TO_WAKE", "Node": "DoubleTapToWake", "Duration": 0, "Value": "1"}
+    ],
+    "AdpfConfig": [
+        {
+            "Name": "ADPF_DEFAULT",
+            "PID_On": true,
+            "PID_Po": 2.0,
+            "PID_Pu": 2.0,
+            "PID_I": 0.0,
+            "PID_I_Init": 0,
+            "PID_I_High": 0,
+            "PID_I_Low": 0,
+            "PID_Do": 0.0,
+            "PID_Du": 0.0,
+            "SamplingWindow_P": 2,
+            "SamplingWindow_I": 0,
+            "SamplingWindow_D": 1,
+            "UclampMin_On": true,
+            "UclampMin_Init": 128,
+            "UclampMin_LoadUp": 358,
+            "UclampMin_LoadReset": 128,
+            "UclampMin_High": 512,
+            "UclampMin_Low": 0,
+            "ReportingRateLimitNs": 16666666,
+            "TargetTimeFactor": 1.0,
+            "StaleTimeFactor": 4.0
+        }
     ]
 }
