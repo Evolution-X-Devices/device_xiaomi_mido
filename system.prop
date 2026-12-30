@@ -51,7 +51,6 @@ debug.hwui.use_hint_manager=true
 debug.mdpcomp.logs=0
 debug.renderengine.backend=skiaglthreaded
 debug.sf.hw=0
-debug.sf.auto_latch_unsignaled=0
 debug.sf.enable_adpf_cpu_hint=true
 debug.sf.recomputecrop=0
 dev.pm.dyn_samplingrate=1
