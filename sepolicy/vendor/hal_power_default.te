@@ -10,6 +10,8 @@ hal_client_domain(hal_power_default, hal_thermal)
 
 allow hal_power_default vendor_hal_vnddisplayconfig_service:service_manager find;
 
+unix_socket_connect(hal_power_default, pps, mm-pp-daemon)
+
 # libperfmgr reads its startup state and writes CPU and GPU floors.
 get_prop(hal_power_default, vendor_mido_powerhal_prop)
 allow hal_power_default cgroup:dir search;
