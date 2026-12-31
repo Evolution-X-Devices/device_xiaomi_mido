@@ -304,7 +304,7 @@ PRODUCT_PACKAGES += \
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.pixel-libperfmgr \
+    android.hardware.power-service.mido \
     pixel-power-ext-V1-ndk.vendor \
     vendor.qti.hardware.perf@2.2.vendor
 

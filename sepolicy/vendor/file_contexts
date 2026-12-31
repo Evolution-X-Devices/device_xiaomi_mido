@@ -73,4 +73,4 @@
 /sys/module/leds_qpnp_haptics/parameters/vmax_mv_override          u:object_r:sysfs_vibrator:s0
 
 # Power HAL
-/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr    u:object_r:hal_power_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.mido    u:object_r:hal_power_default_exec:s0
